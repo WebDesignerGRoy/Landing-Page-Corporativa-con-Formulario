@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page Corporativa - Tu Empresa</title>
+    <meta name="description" content="Solicita una asesoría gratuita y descubre cómo nuestras soluciones pueden impulsar tu negocio.">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="Landing Page Corporativa - Tu Empresa">
+    <meta property="og:description" content="Solicita una asesoría gratuita y descubre cómo nuestras soluciones pueden impulsar tu negocio.">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Poppins (moderna y corporativa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome para los íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- GUÍA DE EDICIÓN RÁPIDA --- */
+        /* Cambia estos valores para adaptar el diseño a tu marca */
+        :root {
+            --primary-color: #005A9C; /* Azul corporativo */
+            --secondary-color: #f4f4f9; /* Gris muy claro para fondos */
+            --text-color: #333; /* Color de texto principal */
+            --heading-color: #1a1a1a; /* Color para títulos */
+            --accent-color: #004080; /* Azul más oscuro para hover */
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- ESTILOS GENERALES Y RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--heading-color);
+            line-height: 1.2;
+        }
+
+        /* --- NUEVO: ESTILOS DE LA BARRA DE NAVEGACIÓN --- */
+        .navbar {
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .navbar .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .navbar .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .navbar .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .navbar .hamburger {
+            display: none; /* Oculto por defecto en desktop */
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        /* --- SECCIÓN HERO (Principal) --- */
+        .hero {
+            background-color: var(--secondary-color);
+            padding: 60px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 600px;
+        }
+
+        /* --- FORMULARIO --- */
+        .form-container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .form-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: var(--font-family);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #ffffff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+        }
+
+        .form-message {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            display: none; /* Oculto por defecto */
+        }
+
+        .form-message.success {
+            background-color: #d4edda;
+            color: var(--success-color);
+            display: block;
+        }
+
+        .form-message.error {
+            background-color: #f8d7da;
+            color: var(--error-color);
+            display: block;
+        }
+
+        /* --- SECCIÓN DE CONFIANZA --- */
+        .trust {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .trust h2 {
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .trust-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .trust-item i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .trust-item h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--heading-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- NUEVO: RESPONSIVE DESIGN (Tablet y Desktop) --- */
+        @media (min-width: 768px) {
+            .hero-content {
+                flex-direction: row;
+                text-align: left;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .hero-text {
+                flex: 1;
+                max-width: 500px;
+            }
+
+            .form-container {
+                flex: 0 0 400px; /* No crece ni se encoge, base de 400px */
+            }
+        }
+
+        /* --- NUEVO: ESTILOS PARA MÓVILES (Navbar) --- */
+        @media (max-width: 768px) {
+            .navbar .nav-menu {
+                position: fixed;
+                left: -100%; /* Fuera de la pantalla */
+                top: 70px; /* Altura de la navbar */
+                flex-direction: column;
+                background-color: #ffffff;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+
+            .navbar .nav-menu.active {
+                left: 0; /* Aparece en la pantalla */
+            }
+            
+            .navbar .hamburger {
+                display: block; /* Se muestra el ícono de hamburguesa */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NUEVO: BARRA DE NAVEGACIÓN -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="#" class="logo">Tu Empresa</a>
+                <ul class="nav-menu">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección Principal con el Formulario -->
+        <section id="inicio" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h1>Impulsa tu Negocio con Soluciones Inteligentes</h1>
+                        <p>Solicita una asesoría gratuita sin compromiso y descubre cómo podemos ayudarte a alcanzar tus objetivos.</p>
+                    </div>
+                    <div class="form-container" id="contacto">
+                        <h3>Contacta con un experto</h3>
+                        <!-- El 'novalidate' desactiva la validación del navegador para usar la nuestra -->
+                        <form id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="name">Nombre</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo electrónico</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Número de teléfono</label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                            
+                            <!-- Honeypot anti-spam: oculto para humanos pero visible para bots -->
+                            <input type="text" name="honeypot" style="display:none;">
+
+                            <button type="submit" class="btn">Enviar</button>
+                        </form>
+                        <div id="formMessage" class="form-message"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Confianza -->
+        <section id="nosotros" class="trust">
+            <div class="container">
+                <h2>¿Por qué elegirnos?</h2>
+                <div class="trust-items">
+                    <div class="trust-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Seguridad y Confianza</h3>
+                        <p>Tus datos están protegidos con los más altos estándares de seguridad.</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Expertos en el Sector</h3>
+                        <p>Más de 10 años de experiencia nos avalan como líderes en el mercado.</p>
+                    </div>
+                    <div class="trust-item">
+                        <i class="fas fa-headset"></i>
+                        <h3>Soporte Personalizado</h3>
+                        <p>Te atendemos de forma directa y rápida para resolver cualquier duda.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Tu Empresa. Todos los derechos reservados.</p>
+            <p><a href="#">Política de Privacidad</a> | <a href="#">Aviso Legal</a></p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- NUEVO: LÓGICA PARA EL MENÚ HAMBURGUESA EN MÓVILES ---
+            const hamburger = document.querySelector(".hamburger");
+            const navMenu = document.querySelector(".nav-menu");
+
+            hamburger.addEventListener("click", () => {
+                navMenu.classList.toggle("active");
+            });
+
+            // Cierra el menú al hacer clic en un enlace (solo en móvil)
+            document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+                navMenu.classList.remove("active");
+            }));
+
+
+            // --- LÓGICA DEL FORMULARIO (sin cambios) ---
+            const form = document.getElementById('contactForm');
+            const messageDiv = document.getElementById('formMessage');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                messageDiv.textContent = '';
+                messageDiv.className = 'form-message';
+
+                const honeypot = form.querySelector('input[name="honeypot"]');
+                if (honeypot.value) {
+                    console.log('Bot detectado a través del honeypot.');
+                    return;
+                }
+
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                
+                let isValid = true;
+                let errorMessage = '';
+
+                if (name === '') {
+                    isValid = false;
+                    errorMessage += 'El nombre es obligatorio. ';
+                }
+                
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    isValid = false;
+                    errorMessage += 'El correo electrónico no es válido. ';
+                }
+
+                if (phone === '') {
+                    isValid = false;
+                    errorMessage += 'El número de teléfono es obligatorio.';
+                }
+
+                if (!isValid) {
+                    messageDiv.textContent = errorMessage;
+                    messageDiv.className = 'form-message error';
+                } else {
+                    console.log('Datos a enviar:', { name, email, phone });
+                    messageDiv.textContent = 'Enviando...';
+                    messageDiv.className = 'form-message';
+
+                    setTimeout(() => {
+                        messageDiv.textContent = '¡Gracias! Tu mensaje ha sido enviado correctamente.';
+                        messageDiv.className = 'form-message success';
+                        form.reset();
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
